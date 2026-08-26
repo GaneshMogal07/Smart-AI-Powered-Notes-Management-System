@@ -1,0 +1,127 @@
+openapi: 3.0.3
+info:
+  title: AI-Powered Notes Management API
+  description: Enterprise-grade RESTful API for Notes CRUD, AI-powered semantic vector search, and LLM text summarization built with Laravel 12.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Local Development Server
+paths:
+  /notes:
+    get:
+      summary: List all notes with pagination and filters
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated notes list
+    post:
+      summary: Create a new note
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, content]
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+                category:
+                  type: string
+                tags:
+                  type: array
+                  items:
+                    type: string
+                is_pinned:
+                  type: boolean
+                color:
+                  type: string
+      responses:
+        '201':
+          description: Note created successfully
+  /notes/{id}:
+    get:
+      summary: Get single note
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Note details
+    put:
+      summary: Update note
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Note updated
+    delete:
+      summary: Delete note
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Note deleted
+  /notes/{id}/summary:
+    post:
+      summary: Generate AI summary for note
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: AI summary generated
+  /notes/semantic-search:
+    post:
+      summary: Semantic AI Search
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query:
+                  type: string
+                limit:
+                  type: integer
+                category:
+                  type: string
+      responses:
+        '200':
+          description: Ranked semantic matches
